@@ -42,6 +42,10 @@ const filesToCopy = [
   "happydom.ts",
   "bunfig.toml",
   "tsconfig.json",
+  "scripts",
+  "quality.config.json",
+  ".oxlintrc.json",
+  ".oxfmtrc.json",
   "package.json",
   "README.md",
   "LICENSE",
@@ -68,7 +72,7 @@ try {
   delete packageJson.bin;
   delete packageJson.files;
 
-  writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2));
+  writeFileSync(packageJsonPath, JSON.stringify(packageJson, null, 2) + "\n");
 
   console.log("✓ Files copied");
   console.log("");
@@ -95,18 +99,7 @@ dist/
 
   // Install dependencies
   console.log("Installing dependencies...");
-  try {
-    // Try Bun first
-    execSync("bun --version", { stdio: "ignore" });
-    execSync("bun install", { cwd: targetDir, stdio: "inherit" });
-  } catch {
-    // Fallback to npm
-    try {
-      execSync("npm install", { cwd: targetDir, stdio: "inherit" });
-    } catch {
-      console.log('⚠ Could not install dependencies. Run "bun install" or "npm install" manually.');
-    }
-  }
+  execSync("bun install", { cwd: targetDir, stdio: "inherit" });
 
   console.log("");
   console.log("✅ Project created successfully!");
@@ -115,9 +108,9 @@ dist/
   console.log(`  cd ${projectName}`);
   console.log("  bun run dev        # Start development server");
   console.log("  bun test           # Run tests");
-  console.log("  bun run typecheck  # Type check with tsc");
-  console.log("  bun run lint       # Lint with oxlint");
-  console.log("  bun run fmt        # Format with oxfmt");
+  console.log("  bun run typecheck  # Type check with Bun");
+  console.log("  bun run lint       # Type-aware lint with Bun");
+  console.log("  bun run fmt        # Format with Bun");
   console.log("  bun run build      # Build for production");
   console.log("");
   console.log("The dev server will run at http://localhost:3000");

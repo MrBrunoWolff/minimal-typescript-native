@@ -1,16 +1,13 @@
 {
   "name": "@mrbrunowolff/minimal-typescript-native",
   "version": "1.0.0",
-  "description": "Minimal TypeScript 7 starter with Bun, native tsc, oxlint, oxfmt, and JSX support",
+  "description": "Minimal TypeScript 7 starter with Bun 1.5, type-aware linting, formatting, and JSX support",
   "keywords": [
     "bun",
     "jsx",
     "minimal",
-    "oxfmt",
-    "oxlint",
     "starter",
     "template",
-    "tsc",
     "tsx",
     "typescript",
     "vanilla"
@@ -34,7 +31,11 @@
     "bunfig.toml",
     "tsconfig.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    ".oxlintrc.json",
+    ".oxfmtrc.json",
+    "quality.config.json",
+    "scripts/quality.mjs"
   ],
   "type": "module",
   "publishConfig": {
@@ -45,11 +46,11 @@
     "build": "bun build ./public/index.html --outdir=dist --minify",
     "test": "bun test --parallel",
     "test:watch": "bun test --watch",
-    "typecheck": "tsc",
-    "lint": "oxlint --deny-warnings",
-    "lint:fix": "oxlint --fix",
-    "fmt": "oxfmt --write .",
-    "fmt:check": "oxfmt --check .",
+    "typecheck": "bun check --no-script",
+    "lint": "bun lint --no-script --type-aware --deny-warnings",
+    "lint:fix": "bun lint --no-script --type-aware --fix",
+    "fmt": "bun fmt --no-script .",
+    "fmt:check": "bun fmt --no-script --check .",
     "check": "bun run --parallel --no-exit-on-error typecheck lint fmt:check",
     "audit": "bun audit --audit-level=high",
     "check:ci": "node scripts/quality.mjs",
@@ -58,13 +59,10 @@
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "latest",
-    "@types/bun": "latest",
-    "oxfmt": "latest",
-    "oxlint": "latest",
-    "typescript": "latest"
+    "@types/bun": "latest"
   },
   "engines": {
-    "bun": ">=1.0.0"
+    "bun": ">=1.5.0"
   },
   "packageManager": "bun@1.5.0"
 }

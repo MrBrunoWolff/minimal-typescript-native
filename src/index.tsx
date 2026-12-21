@@ -6,7 +6,7 @@ import { formatDate } from "./utils/helpers";
  * Initialize the app when DOM is ready
  */
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("🚀 TypeScript 7 + Bun + tsc + Oxc");
+  console.log("🚀 TypeScript 7 + Bun 1.5");
 
   const app = document.getElementById("app");
   if (!app) {

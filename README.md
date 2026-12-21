@@ -21,7 +21,7 @@ Open [localhost:3000](http://localhost:3000).
 
 - Custom JSX runtime with event handlers, styles and refs.
 - Bun hot reloading and production bundling.
-- Native TypeScript checking, Oxc tooling and happy-dom tests.
+- Bun 1.5 type checking, type-aware linting, formatting and happy-dom tests.
 
 ## Scripts
 
