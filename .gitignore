@@ -5,7 +5,7 @@ bun.lockb
 # Build output
 dist/
 
-# TypeScript compilation artifacts (from tsgo)
+# TypeScript compilation artifacts
 # Ignore all .js and .js.map files except the bin CLI
 *.js
 *.js.map
