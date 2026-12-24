@@ -29,7 +29,7 @@ Open [localhost:3000](http://localhost:3000).
 | ------------------ | ----------------------------------------------- |
 | `bun run dev`      | Start development with hot reloading            |
 | `bun run build`    | Bundle and minify the app into dist/            |
-| `bun run check`    | Check types, lint and formatting                |
+| `bun run check`    | Check types, lint, Knip and formatting          |
 | `bun run test`     | Run DOM and utility tests                       |
 | `bun run audit`    | Audit dependencies                              |
 | `bun run check:ci` | Run the complete repository validation contract |

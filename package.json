@@ -51,18 +51,25 @@
     "lint:fix": "bun lint --no-script --type-aware --fix",
     "fmt": "bun fmt --no-script .",
     "fmt:check": "bun fmt --no-script --check .",
-    "check": "bun run --parallel --no-exit-on-error typecheck lint fmt:check",
+    "check": "bun run --parallel --no-exit-on-error typecheck lint fmt:check knip",
     "audit": "bun audit --audit-level=high",
     "check:ci": "node scripts/quality.mjs",
     "check:code": "node scripts/quality.mjs code",
-    "check:security": "node scripts/quality.mjs security"
+    "check:security": "node scripts/quality.mjs security",
+    "knip": "knip --treat-config-hints-as-errors"
   },
   "devDependencies": {
     "@happy-dom/global-registrator": "latest",
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "knip": "6.57.0"
   },
   "engines": {
     "bun": ">=1.5.0"
   },
-  "packageManager": "bun@1.5.0"
+  "packageManager": "bun@1.5.0",
+  "knip": {
+    "entry": [
+      "src/jsx-runtime.ts"
+    ]
+  }
 }
